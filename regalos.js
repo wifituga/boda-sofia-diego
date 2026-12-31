@@ -1,3 +1,6 @@
+/* El código de la invitación (?i=...) se conserva al volver, para no perder los acompañantes. */
+for (const link of document.querySelectorAll('a[href="./#regalos"]')) link.href = './' + location.search + '#regalos';
+
 /* ===== Datos bancarios (se configuran en config.js) ===== */
 const transfer = CONFIG.transferencia;
 if ([transfer?.banco, transfer?.titular, transfer?.cuenta].every(value => typeof value === 'string' && value.trim())) {

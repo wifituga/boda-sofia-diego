@@ -22,10 +22,10 @@ const CONFIG = {
 
   /* Canción de los novios: copiar el MP3 a musica/ y escribir aquí su nombre.
      Mientras sea null, el botón de música no aparece. */
-  cancion: { src: "musica/cancion.mp3" }, // subir el archivo con ese nombre a la carpeta musica/
+  cancion: { src: "musica/cancion.mp3" },
 
   /* Foto pequeña de la portada. Si el archivo no existe, la portada se muestra sin foto. */
-  fotoPortada: "img/fotos/portada-clara.webp",
+  fotoPortada: "img/fotos/portada-clara.webp?v=2",
 
   /* Foto del Fundo Pozo Santo. Si el archivo no existe, se muestra un espacio pendiente. */
   fotoLugar: "img/fotos/fundo.jpg",

@@ -1,126 +1,131 @@
-/* ===== Apertura de la carta: coreografía fluida =====
-   Sobre que flota en reposo; al tocar, el lacre se levanta, las tapas se abren con luz y sombra
-   y la carta viaja sin cortes hasta convertirse en la tarjeta de la portada. */
+/* ===== Apertura de la carta =====
+   Capas, de atrás hacia delante: mesa y fondo del sobre (5) · tarjeta real de la portada (6→8) · tapas y lacre (7) · pétalos (9).
+   El movimiento está en apertura.js. */
 
-/* ---- Fondo como capa propia, para poder disolverlo sin disolver la carta ---- */
-.intro { background: transparent; }
-.intro::after {
-  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+.intro { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+.intro-back { z-index: 5; }
+.intro-front { z-index: 7; cursor: pointer; }
+.petalos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
+
+body.locked .hero { overflow: visible; }
+/* Lo que está tapado no se dibuja: la apertura queda fluida en celulares modestos */
+body.locked main > :not(.hero) { visibility: hidden; }
+body.locked .letter-sheet { z-index: 6; }
+/* Mientras el sobre está cerrado, las flores no asoman por los bordes */
+body.locked:not(.abriendo) .hero .letter-sheet { -webkit-clip-path: inset(0); clip-path: inset(0); }
+body.locked .letter-sheet, body.locked .mail, body.locked .door { will-change: transform; }
+
+/* ---- La mesa, con sombra de hojas que se mueve apenas ---- */
+.intro-table {
+  position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at 50% 38%, #fffdf6 0%, transparent 58%),
-    radial-gradient(ellipse at 18% 11%, #fffdf5 0%, transparent 50%),
-    radial-gradient(ellipse at 85% 84%, #dfc9b2 0%, transparent 64%),
+    url("img/grano-papel.webp") 0 0 / 160px,
+    radial-gradient(ellipse 90% 60% at 34% 22%, #fffdf6 0%, transparent 70%),
+    radial-gradient(ellipse 90% 70% at 88% 92%, #dfc9b2 0%, transparent 70%),
     #f5ecdf;
 }
-
-/* ---- Formas más suaves ---- */
-.mail-scene { border-radius: 7px; }
-.mail-scene::before { border-radius: 7px; box-shadow: 0 2px 4px -2px #4c282d66, 0 30px 50px -22px #351c20b0, 0 60px 80px -50px #351c2080; }
-.mail-door-left .mail-door-face, .mail-door-left .mail-door-lining { border-radius: 7px 1px 1px 7px; }
-.mail-door-right .mail-door-face, .mail-door-right .mail-door-lining { border-radius: 1px 7px 7px 1px; }
-.mail-letter {
-  inset: 0; display: block; padding: 0; border: 0; outline: 0; background: none; overflow: visible;
-  border-radius: 7px; transform-origin: 50% 50%;
+.intro-shade {
+  position: absolute; inset: -9% -7%; pointer-events: none;
+  background: url("img/sombra-hojas.webp") center / 100% 100% no-repeat;
+  transform-origin: 100% 0;
 }
-.mail-letter::before, .mail-letter::after { content: none; }
-/* Copia exacta de la portada dentro del sobre */
-.cover-copy { position: absolute; left: 50%; top: 50%; margin: 0; padding: 0 !important; overflow: visible !important; transform-origin: 50% 50%; }
-.cover-copy .letter-sheet { height: 100%; }
-.cover-copy .hero-copy, .cover-copy .flor-cascada img, .cover-copy .flor-cala { animation: none !important; }
-.mail-door-lining { background: linear-gradient(110deg, #f6ecd9, #efe0c6 60%, #e2cba7); box-shadow: inset 0 0 0 1px #d7bd94; }
-/* Sombra que cambia con el giro */
-.mail-door-face::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, #1d0610cc, #1d061055 60%, transparent);
-}
-.mail-door-right .mail-door-face::before { background: linear-gradient(270deg, #1d0610cc, #1d061055 60%, transparent); }
 
-/* ---- Indicación ---- */
+/* ---- El sobre ---- */
+.mail {
+  --centro: 47;
+  position: absolute; left: 50%; top: calc(var(--centro) * 1%);
+  width: var(--sobre-w, 84vw); height: var(--sobre-h, 106vw);
+  margin: calc(var(--sobre-h, 106vw) / -2) 0 0 calc(var(--sobre-w, 84vw) / -2);
+  opacity: 0;
+}
+.listo .mail { opacity: 1; }
+.mail-bed {
+  position: absolute; inset: 0; border-radius: 6px;
+  background: linear-gradient(120deg, #4a1220, #380a16);
+  box-shadow: 0 2px 4px -1px #4c282d59, 0 16px 24px -12px #351c2073, 0 46px 60px -28px #351c2099;
+}
+.mail-doors { position: absolute; inset: 0; perspective: 1150px; perspective-origin: 50% 46%; }
+.door { position: absolute; top: 0; bottom: 0; width: calc(50% + .25px); }
+.door-left { left: 0; transform-origin: 0 50%; z-index: 2; }
+.door-right { right: 0; transform-origin: 100% 50%; z-index: 1; }
+.door-face, .door-lining, .door-shade { position: absolute; inset: 0; border-radius: inherit; }
+.door-left { border-radius: 6px 1px 1px 6px; }
+.door-right { border-radius: 1px 6px 6px 1px; }
+.door-face {
+  overflow: hidden;
+  background: #4d0a18 url("img/cubierta-hd.webp") left bottom / var(--tapa, 84vw 106vw) no-repeat;
+}
+.door-right .door-face { background-position: right top; }
+/* Canto del papel: luz arriba y a la izquierda, sombra en la unión */
+.door-face::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 1px 1px 0 #d9a89a4d, inset 0 -1px 0 #1d050c99;
+}
+.door-left .door-face::after { background: linear-gradient(270deg, #1a040a8c 0, #1a040a33 3px, transparent 9px); }
+.door-right .door-face::after { background: linear-gradient(90deg, #e9b9a83d 0, #e9b9a83d 1px, transparent 1.5px); }
+.door-lining {
+  opacity: 0;
+  background: url("img/grano-papel.webp") 0 0 / 160px, linear-gradient(110deg, #f8efdf, #efe1c8);
+  box-shadow: inset 0 0 0 1px #d7bd94;
+}
+.door-shade { opacity: 0; background: #22060d; }
+.door-lining .door-shade { background: #7a5236; }
+
+/* Sombra que las tapas dejan sobre la carta mientras se abren */
+.mail-cast { position: absolute; top: 2%; bottom: 2%; width: 50%; opacity: 0; }
+.mail-cast-left { left: 0; transform-origin: 0 50%; background: linear-gradient(90deg, #3a1a14, #3a1a1499 55%, transparent); }
+.mail-cast-right { right: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #3a1a14, #3a1a1499 55%, transparent); }
+
+/* ---- El lacre, pegado a la tapa izquierda ---- */
+.mail-seal {
+  position: absolute; left: 100%; top: 50%; width: calc(var(--sobre-w, 84vw) * .255); max-width: 118px; aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+.mail-seal::before {
+  content: ""; position: absolute; inset: 4% 1% -5%; border-radius: 50%;
+  background: radial-gradient(closest-side, #1a0309d9 62%, #1a030966 80%, transparent);
+  transform: translate(2%, 4%);
+}
+.mail-seal img { position: relative; display: block; width: 100%; height: 100%; }
+.seal-button {
+  position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; padding: 0;
+  border: 0; background: none; color: var(--wine); cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+}
+.seal-button:focus-visible { outline-offset: 8px; }
+
 .intro-hint {
-  position: absolute; left: 0; right: 0; bottom: max(7vh, 34px); margin: 0; text-align: center; pointer-events: none;
-  color: var(--wine); font: 500 11px/1 var(--sans); letter-spacing: .34em; text-transform: uppercase;
+  position: absolute; left: 0; right: 0; top: calc(47% + var(--sobre-h, 106vw) / 2 + clamp(30px, 6.4vh, 58px));
+  margin: 0; padding-left: .3em; text-align: center; pointer-events: none;
+  color: var(--wine); font: 500 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; opacity: 0;
 }
+
+/* ---- Sombra de la carta mientras está en el aire ---- */
+.letter-sheet::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  box-shadow: 0 34px 60px -18px #3b142066, 0 10px 22px -8px #3b142040; transition: opacity 1.1s ease;
+}
+.abriendo .letter-sheet::after { opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ---- Reposo: el sobre respira ---- */
-  .intro:not(.is-opening) .mail-scene { animation: float-letter 6.5s ease-in-out infinite; }
-  .intro:not(.is-opening) .mail-seal::before {
-    content: ""; position: absolute; inset: -18%; border-radius: 50%; z-index: -1;
-    background: radial-gradient(circle, #fff3d6aa, transparent 65%);
-    animation: seal-glow 3.2s ease-in-out infinite;
+  .intro-shade { animation: hojas 13s ease-in-out infinite alternate; }
+  .listo .intro-hint { animation: indicacion 3.4s ease-in-out 1.5s infinite both; }
+  .listo .mail-seal::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid #f6e3c4;
+    animation: llamada 3.4s cubic-bezier(.2, .6, .3, 1) 1.9s infinite both;
   }
-  .intro:not(.is-opening) .intro-hint { animation: hint 3.2s ease-in-out infinite; }
+  .abriendo .mail-seal::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .listo .intro-hint { opacity: .9; } }
 
-  /* ---- Apertura ---- */
-  .intro.is-opening { --opening-length: 4s; animation: reveal-invitation var(--opening-length) linear both; }
-  .intro.is-opening .mail-scene { animation: none; transform: var(--freeze, none); }
-  .intro.is-opening::after { animation: dissolve 1.1s cubic-bezier(.4, 0, .2, 1) 2.1s both; }
-  .intro.is-opening .intro-hint { animation: fade-away .35s ease both; }
-  .intro.is-opening .mail-seal { animation: lift-the-seal .9s cubic-bezier(.2, .8, .2, 1) both; }
-  .intro.is-opening .mail-door-left { animation: open-left-door 1.55s cubic-bezier(.62, 0, .2, 1) .32s both; }
-  .intro.is-opening .mail-door-right { animation: open-right-door 1.55s cubic-bezier(.62, 0, .2, 1) .4s both; }
-  .intro.is-opening .mail-door-face::before { animation: door-shade 1.55s cubic-bezier(.62, 0, .2, 1) .32s both; }
-  .intro.is-opening .mail-scene::before { animation: fade-away .7s ease 1.15s both; }
-  .intro.is-opening .mail-letter { animation: letter-glide var(--opening-length) linear both; }
-
-  /* La portada real queda oculta mientras la copia viaja; al encajar, se cambian sin que se note. */
-  .opening-ceremony .page > .hero .hero-copy, .opening-ceremony .page > .hero .flor-cascada img, .opening-ceremony .page > .hero .flor-cala { animation: none; }
-  .opening-ceremony .page > .hero .letter-sheet { animation: wait-for-copy 3.36s step-end both; }
+@keyframes hojas {
+  from { transform: rotate(-.9deg) translate3d(0, 0, 0); }
+  to { transform: rotate(1.3deg) translate3d(-1.2%, .8%, 0) scale(1.02); }
+}
+@keyframes indicacion { 0%, 100% { opacity: .42; } 50% { opacity: 1; } }
+@keyframes llamada {
+  0% { opacity: 0; transform: scale(.94); }
+  18% { opacity: .75; }
+  70%, 100% { opacity: 0; transform: scale(1.42); }
 }
 
-@keyframes float-letter {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.35deg); }
-  50% { transform: translate3d(0, -7px, 0) rotate(.35deg); }
-}
-@keyframes seal-glow { 0%, 100% { opacity: .25; transform: scale(.92); } 50% { opacity: .9; transform: scale(1.06); } }
-@keyframes hint { 0%, 100% { opacity: .35; } 50% { opacity: .85; } }
-@keyframes idle-sheen {
-  0%, 70% { opacity: 0; transform: translateX(-110%) skewX(-12deg); }
-  78% { opacity: .35; }
-  100% { opacity: 0; transform: translateX(120%) skewX(-12deg); }
-}
-@keyframes fade-away { to { opacity: 0; } }
-@keyframes dissolve { to { opacity: 0; } }
-@keyframes lift-the-seal {
-  0% { transform: translate(-50%, -50%) rotate(-3deg) scale(1); opacity: 1; filter: drop-shadow(0 2px 1px #3b18255c) drop-shadow(1px 4px 5px #2e10245c); }
-  18% { transform: translate(-50%, -50%) rotate(-5deg) scale(.93); opacity: 1; }
-  55% { opacity: 1; filter: drop-shadow(0 10px 8px #2e102440) drop-shadow(2px 18px 20px #2e102440); }
-  100% { transform: translate(-50%, -128%) rotate(16deg) scale(1.22); opacity: 0; filter: blur(3px) drop-shadow(0 16px 14px #2e102400); }
-}
-@keyframes light-in-the-fold {
-  0% { opacity: 0; transform: scaleY(.05); }
-  45% { opacity: 1; transform: scaleY(1); }
-  100% { opacity: 0; transform: scaleY(1); }
-}
-@keyframes open-left-door {
-  0% { transform: rotateY(0deg); opacity: 1; filter: blur(0); }
-  60% { opacity: 1; filter: blur(0); }
-  100% { transform: rotateY(-128deg); opacity: 0; filter: blur(3px); }
-}
-@keyframes open-right-door {
-  0% { transform: rotateY(0deg); opacity: 1; filter: blur(0); }
-  60% { opacity: 1; filter: blur(0); }
-  100% { transform: rotateY(128deg); opacity: 0; filter: blur(3px); }
-}
-@keyframes door-shade { 0% { opacity: 0; } 55% { opacity: .85; } 100% { opacity: .4; } }
-@keyframes gold-in-the-light {
-  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(.5); }
-  25% { opacity: .95; }
-  100% { opacity: 0; transform: translate3d(var(--dx), -90px, 0) scale(.9); }
-}
-/* La carta: se eleva mientras se abre el sobre, se acerca (zoom in) y luego se aleja hasta encajar en la portada (zoom out). */
-@keyframes letter-glide {
-  0% { transform: translate3d(0, 0, 0) scale(1); z-index: 1; }
-  22% { transform: translate3d(0, -1%, 0) scale(1.012); z-index: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  42% { transform: translate3d(0, var(--zoom-y), 0) scale(var(--zoom-s)); z-index: 3; }
-  52% { transform: translate3d(0, var(--zoom-y), 0) scale(calc(var(--zoom-s) * 1.008)); z-index: 3; animation-timing-function: cubic-bezier(.55, 0, .15, 1); }
-  84%, 100% { transform: translate3d(var(--flight-x), var(--flight-y), 0) scale(var(--flight-s)); z-index: 3; }
-}
-@keyframes wait-for-copy { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes reveal-invitation { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes cover-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes settle-orchids { from { opacity: 0; transform: translate3d(0, -8px, 0) rotate(3deg); } }
-@keyframes settle-calla { from { opacity: 0; transform: translate3d(0, 6px, 0) rotate(-2deg); } }
-
-/* Sin brillos sobre la carta: solo el lacre conserva su destello. */
-.intro .mail-seam, .intro .mail-aura, .intro .mail-motes, .intro::before, .mail-door-face::after { display: none !important; animation: none !important; }
+@media (max-height: 460px) { .mail { --centro: 44; } .intro-hint { top: auto; bottom: 14px; } }

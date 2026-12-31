@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Plantilla de img/compartir.jpg (vista previa del enlace en WhatsApp). Se captura a 1200 x 630. -->
+<html lang="es"><meta charset="utf-8"><title>Vista previa</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body * { font-variant-numeric: lining-nums !important; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; 
+    background: url("../img/grano-papel.webp") 0 0/160px, radial-gradient(ellipse 80% 80% at 30% 15%, #fffdf6, transparent 70%), radial-gradient(ellipse 80% 90% at 92% 100%, #d9c0a5, transparent 70%), #f1e6d6; }
+  .sombra { position: absolute; inset: -60px; background: url("../img/sombra-hojas.webp") center/100% 100%; }
+  .tapa { position: absolute; left: 50%; top: 50%; width: 1010px; height: 520px; margin: -260px 0 0 -505px; border-radius: 9px;
+    background: #4d0a18 url("../img/cubierta-hd.webp") 0 100%/1010px auto; box-shadow: 0 30px 60px -20px #351c20b0, 0 8px 16px -6px #351c2080; }
+  .carta { position: absolute; left: 50%; top: 50%; width: 590px; height: 566px; margin: -283px 0 0 -295px; display: grid; place-content: center; justify-items: center; text-align: center;
+    background: url("../img/grano-papel.webp") 0 0/160px, linear-gradient(122deg, #fffdf6, #fff9ed 67%, #f5ebd8); border: 1px solid #d9c6ab; box-shadow: 0 24px 50px -16px #1d040acc; }
+  .carta::before { content: ""; position: absolute; inset: 15px; border: 1.5px solid #c7a77e; outline: 1px solid #e6d3b8; outline-offset: 4px; }
+  .k { font: 500 25px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--wine); padding-left: .28em; }
+  h1 { font: 500 126px/.9 var(--serif); letter-spacing: -.035em; color: var(--wine); margin: 30px 0 28px; }
+  h1 i { font-style: normal; letter-spacing: .03em; } h1 em { font-weight: 400; font-size: .62em; margin-right: .06em; }
+  .f { font: 500 32px/1 var(--serif); letter-spacing: .03em; color: var(--wine); }
+  .c1 { position: absolute; right: -40px; top: -28px; width: 158px; transform: rotate(-12deg); transform-origin: 80% 4%; filter: drop-shadow(2px 6px 5px #54391e40); }
+  .c2 { position: absolute; left: -22px; bottom: -14px; width: 176px; filter: drop-shadow(2px 6px 5px #54391e40); }
+</style>
+<div class="sombra"></div><div class="tapa"></div>
+<div class="carta"><div class="k">Nos casamos</div><h1>So<i>f</i>ía<br><em>&amp;</em>Diego</h1><div class="f">11 de junio de 2027</div>
+<img class="c1" src="../img/cascada-orquideas.webp"><img class="c2" src="../img/cala-prensada.webp"></div></html>

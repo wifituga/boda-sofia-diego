@@ -57,7 +57,7 @@
   z-index: -1;
   width: min(31%, 460px);
   pointer-events: none;
-  background-image: url("img/cubierta-relieve.webp");
+  background-image: url("img/cubierta-hd.webp");
   background-repeat: no-repeat;
 }
 .closing::before {

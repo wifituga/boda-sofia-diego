@@ -5,6 +5,7 @@
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 
   function selectTab(selected) {
+    tablist.dataset.activo = tabs.indexOf(selected);
     tabs.forEach((tab, index) => {
       const active = tab === selected;
       tab.tabIndex = active ? 0 : -1;

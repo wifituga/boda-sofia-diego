@@ -3,15 +3,15 @@
    Mientras una foto no exista, se muestra un espacio "Foto pendiente". */
 const MOMENTOS = {
   ninos: {
-    sofia: "img/fotos/sofia-nina.jpg",
-    diego: "img/fotos/diego-nino.jpg"
+    sofia: "img/fotos/sofia-1.webp",
+    diego: "img/fotos/diego-1.webp"
   },
   fotos: [
-    { src: "img/fotos/momento-1.webp", alt: "Sofía y Diego frente a frente en la orilla", pos: "50% 45%" },
-    { src: "img/fotos/anillo.webp", alt: "La mano de Sofía con su anillo de compromiso", pos: "62% 40%" },
-    { src: "img/fotos/momento-2.webp", alt: "Sofía y Diego entre las olas", pos: "50% 62%" },
-    { src: "img/fotos/ramo.webp", alt: "Sofía y Diego de blanco con un ramo de flores", pos: "50% 38%" },
-    { src: "img/fotos/momento-3.webp", alt: "Sofía y Diego abrazados frente al acantilado", pos: "50% 28%" }
+    { src: "img/fotos/momento-1.webp?v=2", alt: "Sofía y Diego frente a frente en la orilla", pos: "50% 45%" },
+    { src: "img/fotos/anillo.webp?v=2", alt: "La mano de Sofía con su anillo de compromiso", pos: "62% 40%" },
+    { src: "img/fotos/momento-2.webp?v=2", alt: "Sofía y Diego entre las olas", pos: "50% 62%" },
+    { src: "img/fotos/ramo.webp?v=2", alt: "Sofía y Diego de blanco con un ramo de flores", pos: "50% 38%" },
+    { src: "img/fotos/momento-3.webp?v=2", alt: "Sofía y Diego abrazados frente al acantilado", pos: "50% 28%" }
   ]
 };
 

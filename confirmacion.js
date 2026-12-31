@@ -116,6 +116,11 @@
     p.textContent = going.length
       ? (going.length === 1 ? 'Te esperamos el viernes 11 de junio.' : 'Los esperamos el viernes 11 de junio:')
       : 'Te vamos a extrañar. Gracias por acompañarnos con tu cariño.';
+    if (going.length) {
+      const seal = new Image(288, 288);
+      seal.src = 'img/lacre-sd.webp'; seal.alt = ''; seal.className = 'sello';
+      box.append(seal);
+    }
     box.append(h, p);
     if (going.length > 1) {
       const ul = document.createElement('ul');
@@ -132,6 +137,10 @@
     form.hidden = true;
     form.after(box);
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (going.length) setTimeout(() => {
+      const r = box.getBoundingClientRect();
+      window.soltarPetalos?.({ x: r.left + r.width / 2, y: r.top + 60, ancho: r.width * .6, alto: 40, cantidad: 22, fuerza: 300 });
+    }, 650);
     const sName = document.getElementById('sName');
     if (sName && people[0] && !sName.value) sName.value = people[0].nombre;
   }

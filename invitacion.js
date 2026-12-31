@@ -1,6 +1,6 @@
 /* La primera foto aparece en Nuestra historia. Las siguientes forman la galería. */
 const FOTOS = [
-  { src: "img/fotos/historia.webp", alt: "Sofía y Diego abrazados entre las olas" },
+  { src: "img/fotos/historia.webp?v=2", alt: "Sofía y Diego abrazados entre las olas" },
 ];
 
 /* ===== Fotos ===== */
@@ -43,14 +43,52 @@ if (FOTOS.length) {
   for(let d=1;d<=days;d++)g.insertAdjacentHTML('beforeend',`<div class="d${d===mark?' m':''}">${d}</div>`);
 })();
 
-/* ===== Cuenta regresiva ===== */
-function tick(){
-  let s=Math.max(0,Math.floor((CONFIG.fecha-new Date())/1000));
-  const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);s%=60;
-  cdD.textContent=D;cdH.textContent=String(H).padStart(2,'0');cdM.textContent=String(M).padStart(2,'0');cdS.textContent=String(s).padStart(2,'0');
-}
-tick();setInterval(tick,1000);
+/* ===== Cuenta regresiva: solo cambia el dígito que cambió, y rueda si está a la vista ===== */
+(() => {
+  const box = document.querySelector('.countdown');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = !('IntersectionObserver' in window);
+  if (!visible) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(box);
+
+  function show(id, text) {
+    const el = document.getElementById(id);
+    if (el.dataset.valor === text) return;
+    const before = el.dataset.valor;
+    el.dataset.valor = text;
+    if (!before || before.length !== text.length) {
+      el.replaceChildren(...[...text].map(d => {
+        const cell = document.createElement('span'), n = document.createElement('b');
+        cell.className = 'digito'; n.textContent = d; cell.append(n);
+        return cell;
+      }));
+      return;
+    }
+    [...text].forEach((d, i) => {
+      if (d === before[i]) return;
+      const cell = el.children[i], old = cell.lastElementChild;
+      if (calm || !visible || document.hidden) { old.textContent = d; return; }
+      const next = document.createElement('b');
+      next.textContent = d;
+      old.className = 'sale'; next.className = 'entra';
+      cell.replaceChildren(old, next);
+      setTimeout(() => { if (next.parentNode === cell) { next.className = ''; cell.replaceChildren(next); } }, 520);
+    });
+  }
+  function tick() {
+    const s = Math.max(0, Math.floor((CONFIG.fecha - new Date()) / 1000));
+    const two = n => String(n).padStart(2, '0');
+    show('cdD', String(Math.floor(s / 86400)));
+    show('cdH', two(Math.floor(s / 3600) % 24));
+    show('cdM', two(Math.floor(s / 60) % 60));
+    show('cdS', two(s % 60));
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
 
 /* ===== Agendar (Google Calendar) ===== */
 calBtn.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Boda de '+CONFIG.novios)
  +'&dates=20270612T010000Z/20270612T100000Z&details='+encodeURIComponent('¡Te esperamos para celebrar juntos!')+'&location='+encodeURIComponent(CONFIG.lugar);
+
+/* El código de la invitación (?i=...) viaja a la página de regalos y vuelve. */
+for (const link of document.querySelectorAll('a[href="regalos.html"]')) link.href = 'regalos.html' + location.search;

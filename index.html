@@ -6,151 +6,65 @@
 <meta name="theme-color" content="#f5eee5">
 <meta name="description" content="Invitación de boda de Sofía y Diego. Encuentra la fecha, el itinerario y cómo confirmar tu asistencia.">
 <title>Sofía &amp; Diego · Nos casamos</title>
-<link rel="preload" as="image" href="img/cubierta-relieve.webp" type="image/webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
-<link rel="stylesheet" href="apertura.css?v=7">
-<link rel="stylesheet" href="interior-motion.css?v=jardin">
-<link rel="stylesheet" href="papeleria-cierre.css?v=jardin">
-<link rel="stylesheet" href="momentos.css?v=7">
-<link rel="stylesheet" href="experiencia.css?v=13">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Sofía &amp; Diego · Nos casamos">
+<meta property="og:description" content="Viernes 11 de junio de 2027. Toca para abrir tu invitación.">
+<meta property="og:url" content="https://wifituga.github.io/boda-sofia-diego/">
+<meta property="og:image" content="https://wifituga.github.io/boda-sofia-diego/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Invitación de boda de Sofía y Diego">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" as="image" href="img/cubierta-hd.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/cormorant.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/jost.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="apertura.css?v=8">
+<link rel="stylesheet" href="papeleria-cierre.css?v=2">
+<link rel="stylesheet" href="momentos.css?v=9">
+<link rel="stylesheet" href="experiencia.css?v=14">
+<link rel="stylesheet" href="detalles.css?v=1">
 </head>
 <body>
 
-<aside class="intro" id="envelope" aria-label="Apertura de la invitación" hidden>
-  <div class="mail-scene">
-    <span class="mail-aura" aria-hidden="true"></span>
-    <div class="mail-letter" aria-hidden="true">
-      <span class="kicker">Nos casamos</span>
-      <p>Sofía <em>&amp;</em> Diego</p>
-      <span class="letter-rule"></span>
-      <time datetime="2027-06-11">11 de junio de 2027</time>
+<div class="intro intro-back" id="envelopeBack" aria-hidden="true" hidden>
+  <div class="intro-table"></div>
+  <div class="mail"><span class="mail-bed"></span></div>
+</div>
+<aside class="intro intro-front" id="envelope" aria-label="Apertura de la invitación" hidden>
+  <div class="mail">
+    <span class="mail-cast mail-cast-left" aria-hidden="true"></span><span class="mail-cast mail-cast-right" aria-hidden="true"></span>
+    <div class="mail-doors" aria-hidden="true">
+      <div class="door door-right">
+        <span class="door-lining"><span class="door-shade"></span></span>
+        <span class="door-face"><span class="door-shade"></span></span>
+      </div>
+      <div class="door door-left">
+        <span class="door-lining"><span class="door-shade"></span></span>
+        <span class="door-face"><span class="door-shade"></span></span>
+        <span class="mail-seal"><img src="img/lacre-sd.webp" width="288" height="288" alt="" fetchpriority="high"></span>
+      </div>
     </div>
-    <div class="mail-door mail-door-left" aria-hidden="true">
-      <span class="mail-door-face"></span><span class="mail-door-lining"></span>
-    </div>
-    <div class="mail-door mail-door-right" aria-hidden="true">
-      <span class="mail-door-face"></span><span class="mail-door-lining"></span>
-    </div>
-    <span class="mail-seam" aria-hidden="true"></span>
-    <span class="mail-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <button class="seal-button" id="seal" type="button" aria-label="Abrir la carta de Sofía y Diego">
-      <span class="mail-seal" aria-hidden="true"><img src="img/lacre-sd.webp" width="288" height="288" alt="" fetchpriority="high"></span>
-    </button>
+    <button class="seal-button" id="seal" type="button" aria-label="Abrir la carta de Sofía y Diego"></button>
   </div>
+  <span class="intro-shade" aria-hidden="true"></span>
   <p class="intro-hint" aria-hidden="true">Toca el sello para abrir</p>
 </aside>
 
 <main class="page">
 <script>
-/* El sobre se prepara antes de que el navegador dibuje la portada. */
-(() => {
-  if (location.hash) return;
-  // El navegador no debe devolver al invitado a donde estaba la última vez: la carta se abre siempre en el inicio.
+/* El sobre se muestra antes de que el navegador dibuje la portada. El movimiento está en apertura.js. */
+if (!location.hash) {
+  // La carta se abre siempre en el inicio, no donde el invitado la dejó la última vez.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  toTop();
-  const envelope = document.getElementById('envelope');
-  const invitation = document.querySelector('main');
-  envelope.hidden = false;
-  invitation.inert = true;
+  scrollTo(0, 0);
+  document.getElementById('envelopeBack').hidden = document.getElementById('envelope').hidden = false;
+  document.querySelector('main').inert = true;
   document.body.classList.add('locked');
-
-  const seal = document.getElementById('seal');
-  // En iPhone, arrastrar sobre el sobre movía la página de atrás: se bloquea mientras está cerrado.
-  envelope.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
-  const scene = envelope.querySelector('.mail-scene');
-  const letter = envelope.querySelector('.mail-letter');
-
-  // El sobre toma la misma proporción que la tarjeta de la portada, para que dentro haya una copia exacta.
-  function shapeEnvelope() {
-    const sheet = document.querySelector('main > .hero .letter-sheet');
-    if (!sheet || envelope.classList.contains('is-opening')) return;
-    const ratio = Math.min(1.25, Math.max(.6, sheet.offsetWidth / sheet.offsetHeight));
-    scene.style.aspectRatio = ratio.toFixed(4);
-  }
-  document.addEventListener('DOMContentLoaded', shapeEnvelope, { once: true });
-  addEventListener('resize', () => { shapeEnvelope(); if (letter.firstElementChild?.classList.contains('cover-copy')) copyCover(); });
-  // La carta dentro del sobre es la misma portada desde el primer momento (y se vuelve a copiar al abrir).
-  addEventListener('load', () => { shapeEnvelope(); copyCover(); }, { once: true });
-
-  // Copia la portada dentro del sobre, a escala.
-  function copyCover() {
-    const sheet = document.querySelector('main > .hero .letter-sheet');
-    const copy = sheet.cloneNode(true);
-    copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    // Envuelta en .hero para que tenga exactamente los mismos estilos que la portada.
-    const host = document.createElement('div');
-    host.className = 'hero cover-copy';
-    host.setAttribute('aria-hidden', 'true');
-    host.append(copy);
-    const w = sheet.offsetWidth, h = sheet.offsetHeight;
-    const s = Math.min(letter.offsetWidth / w, letter.offsetHeight / h);
-    host.style.width = w + 'px';
-    host.style.height = h + 'px';
-    copy.style.minHeight = h + 'px';
-    host.style.transform = `translate(-50%, -50%) scale(${s})`;
-    letter.replaceChildren(host);
-    return host;
-  }
-
-  function showInvitation() {
-    if (envelope.hidden) return;
-    envelope.hidden = true;
-    invitation.inert = false;
-    document.body.classList.remove('locked', 'opening-ceremony');
-    toTop();
-    document.getElementById('titulo').focus({ preventScroll: true });
-  }
-
-  function openLetter() {
-    const title = document.getElementById('titulo');
-    if (!title) {
-      document.addEventListener('DOMContentLoaded', openLetter, { once: true });
-      return;
-    }
-    toTop();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      showInvitation();
-      return;
-    }
-    shapeEnvelope();
-    // Congela el vaivén del sobre en su posición actual para que no salte.
-    const sway = getComputedStyle(scene).transform;
-    if (sway && sway !== 'none') scene.style.setProperty('--freeze', sway);
-    const copy = copyCover();
-    const sheet = document.querySelector('main > .hero .letter-sheet');
-    const source = copy.getBoundingClientRect();
-    // El destino se mide en cada cuadro: si el iPhone mueve la página o la barra del navegador
-    // durante la apertura, la carta sigue a la portada real y encaja exacta.
-    function aim() {
-      if (scrollY !== 0) toTop();
-      const target = sheet.getBoundingClientRect();
-      letter.style.setProperty('--flight-x', (target.left + target.width / 2 - source.left - source.width / 2) + 'px');
-      letter.style.setProperty('--flight-y', (target.top + target.height / 2 - source.top - source.height / 2) + 'px');
-      letter.style.setProperty('--flight-s', (target.width / source.width).toFixed(4));
-      if (!envelope.hidden) requestAnimationFrame(aim);
-    }
-    aim();
-    // Acercamiento: la carta se agranda hacia el centro de la pantalla antes de volver a su sitio.
-    const zoom = Math.min(1.18, (innerWidth * .94) / source.width);
-    letter.style.setProperty('--zoom-s', zoom.toFixed(4));
-    letter.style.setProperty('--zoom-y', (innerHeight / 2 - (source.top + source.height / 2)) + 'px');
-    seal.disabled = true;
-    document.body.classList.add('opening-ceremony');
-    envelope.classList.add('is-opening');
-    const reveal = envelope.getAnimations?.().find(animation => animation.animationName === 'reveal-invitation');
-    if (reveal) {
-      reveal.finished.then(showInvitation, showInvitation);
-    } else {
-      showInvitation();
-    }
-  }
-
-  seal.addEventListener('click', openLetter, { once: true });
-})();
+}
 </script>
 
   <section class="hero" aria-labelledby="titulo">
@@ -162,12 +76,14 @@
       <img class="flor-cala" src="img/cala-prensada.webp" width="520" height="520" alt="" decoding="async">
       <div class="hero-copy">
         <p class="kicker">Nos casamos</p>
-        <h1 id="titulo" tabindex="-1"><span>Sofía</span> <em>&amp;</em> <span>Diego</span></h1>
+        <h1 id="titulo" tabindex="-1" aria-label="Sofía y Diego"><span>So<i>f</i>ía</span> <em>&amp;</em> <span>Diego</span></h1>
         <figure class="hero-photo" id="heroPhoto"></figure>
         <time datetime="2027-06-11">Viernes 11 de junio de 2027</time>
       </div>
     </div>
   </section>
+  <script src="petalos.js?v=1"></script>
+  <script src="apertura.js?v=1"></script>
 
   <section class="story wrap section-space" aria-labelledby="storyTitle">
     <div class="story-divider" aria-hidden="true">
@@ -186,6 +102,7 @@
   </section>
 
   <section class="date-section section-space" aria-labelledby="dateTitle">
+    <span class="rasgado rasgado-arriba" aria-hidden="true"></span><span class="rasgado rasgado-abajo" aria-hidden="true"></span>
     <div class="date-layout wrap">
       <div class="date-copy">
         <h2 id="dateTitle">Guarda <em>la fecha.</em></h2>
@@ -197,7 +114,10 @@
           <div><strong id="cdM">--</strong><span>Minutos</span></div>
           <div><strong id="cdS">--</strong><span>Segundos</span></div>
         </div>
-        <a class="btn line" id="calBtn" target="_blank" rel="noopener">Agendar la fecha</a>
+        <div class="date-actions">
+          <a class="btn line" id="calBtn" target="_blank" rel="noopener">Agendar la fecha</a>
+          <a class="text-link" id="calApple" href="boda.ics" hidden>Guardar en el calendario del iPhone</a>
+        </div>
       </div>
       <div class="calendar" aria-hidden="true">
         <div class="cal-head"><span>Junio</span><span>2027</span></div>
@@ -213,25 +133,37 @@
     </div>
     <div class="route" id="route">
       <span class="route-line" aria-hidden="true"><span class="route-fill" id="routeFill"></span></span>
-      <img class="route-rose" id="routeRose" src="img/rosa-itinerario.webp" width="240" height="235" alt="" aria-hidden="true" decoding="async">
+      <span class="route-rose" id="routeRose" aria-hidden="true"><img src="img/rosa-itinerario.webp" width="240" height="235" alt="" decoding="async"></span>
       <ol class="route-stops">
         <li class="stop">
-          <time class="stop-time" datetime="20:00">8:00 p. m.</time>
+          <div class="stop-when">
+            <svg class="stop-icon" viewBox="0 0 32 32" aria-hidden="true"><circle pathLength="1" cx="12" cy="20.5" r="7.2"/><circle pathLength="1" cx="20.6" cy="20.5" r="7.2"/><path pathLength="1" d="M8.6 8.9 10.4 6h3.2l1.8 2.9-3.4 4.2ZM8.6 8.9h6.8"/></svg>
+            <time class="stop-time" datetime="20:00">8:00 p. m.</time>
+          </div>
           <span class="stop-dot" aria-hidden="true"></span>
           <div class="stop-text"><h3>Ceremonia</h3><p>Nos damos el “sí”.</p></div>
         </li>
         <li class="stop">
-          <time class="stop-time" datetime="21:00">9:00 p. m.</time>
+          <div class="stop-when">
+            <svg class="stop-icon" viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(10 17.5) rotate(14)"><path pathLength="1" d="M-3-9.5h6L2.4-1.6a2.4 2.4 0 0 1-4.8 0ZM0 .8v8.4M-3 9.2h6M-2.7-5.4h5.4"/></g><g transform="translate(22 17.5) rotate(-14)"><path pathLength="1" d="M-3-9.5h6L2.4-1.6a2.4 2.4 0 0 1-4.8 0ZM0 .8v8.4M-3 9.2h6M-2.7-5.4h5.4"/></g><path pathLength="1" d="M16 2.2v2.6M12.2 3.4l1.1 2M19.8 3.4l-1.1 2"/></svg>
+            <time class="stop-time" datetime="21:00">9:00 p. m.</time>
+          </div>
           <span class="stop-dot" aria-hidden="true"></span>
           <div class="stop-text"><h3>Cóctel</h3><p>Brindis y primeros abrazos.</p></div>
         </li>
         <li class="stop">
-          <time class="stop-time" datetime="22:00">10:00 p. m.</time>
+          <div class="stop-when">
+            <svg class="stop-icon" viewBox="0 0 32 32" aria-hidden="true"><circle pathLength="1" cx="16" cy="16" r="7"/><circle pathLength="1" cx="16" cy="16" r="4.2"/><path pathLength="1" d="M3.4 7v4.8a1.9 1.9 0 0 0 3.8 0V7M5.3 7v18M28.2 25V7c-2 1.5-2.7 4.8-2.7 8.8h2.7"/></svg>
+            <time class="stop-time" datetime="22:00">10:00 p. m.</time>
+          </div>
           <span class="stop-dot" aria-hidden="true"></span>
           <div class="stop-text"><h3>Cena</h3><p>Brindis y nuestro primer baile.</p></div>
         </li>
         <li class="stop">
-          <time class="stop-time" datetime="23:00">11:00 p. m.</time>
+          <div class="stop-when">
+            <svg class="stop-icon" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M16 2.6v5"/><circle pathLength="1" cx="16" cy="16.6" r="9"/><ellipse pathLength="1" cx="16" cy="16.6" rx="4" ry="9"/><path pathLength="1" d="M7 16.6h18M8.7 11.6h14.6M8.7 21.6h14.6M27.6 4.4v3.8M25.7 6.3h3.8M4.4 24.4v3M2.9 25.9h3"/></svg>
+            <time class="stop-time" datetime="23:00">11:00 p. m.</time>
+          </div>
           <span class="stop-dot" aria-hidden="true"></span>
           <div class="stop-text"><h3>Fiesta</h3><p>Que nadie se quede sin bailar.</p></div>
         </li>
@@ -240,6 +172,7 @@
   </section>
 
   <section class="venue section-space" id="lugar" aria-labelledby="lugarTitle">
+    <span class="rasgado rasgado-arriba" aria-hidden="true"></span><span class="rasgado rasgado-abajo" aria-hidden="true"></span>
     <div class="venue-layout wrap">
       <figure class="venue-photo" id="venuePhoto"></figure>
       <div class="venue-content">
@@ -321,6 +254,7 @@
   </section>
 
   <section class="rsvp section-space" id="rsvp" aria-labelledby="rsvpTitle">
+    <span class="rasgado rasgado-arriba" aria-hidden="true"></span><span class="rasgado rasgado-abajo" aria-hidden="true"></span>
     <div class="rsvp-layout wrap">
       <div class="rsvp-copy">
         <h2 id="rsvpTitle">Confirma tu <em>asistencia.</em></h2>
@@ -387,6 +321,7 @@
   </section>
 
   <footer class="closing">
+    <span class="rasgado rasgado-arriba" aria-hidden="true"></span>
     <div class="wrap">
       <p class="closing-line">Las mejores historias <em>se celebran juntos.</em></p>
       <p class="closing-signature">Con cariño, Sofía y Diego</p>
@@ -400,12 +335,12 @@
 </button>
 <audio id="musicAudio" preload="none" loop></audio>
 
-<script src="config.js?v=10" defer></script>
-<script src="invitacion.js?v=4" defer></script>
-<script src="experiencia.js?v=3" defer></script>
-<script src="confirmacion.js?v=6" defer></script>
-<script src="interior-motion.js?v=2" defer></script>
-<script src="vestimenta.js?v=guia" defer></script>
-<script src="momentos.js?v=4" defer></script>
+<script src="config.js?v=11" defer></script>
+<script src="invitacion.js?v=5" defer></script>
+<script src="experiencia.js?v=5" defer></script>
+<script src="confirmacion.js?v=7" defer></script>
+<script src="vestimenta.js?v=2" defer></script>
+<script src="momentos.js?v=6" defer></script>
+<script src="detalles.js?v=1" defer></script>
 </body>
 </html>
