@@ -13,7 +13,7 @@
   }
 
   const hero = document.getElementById('heroPhoto');
-  loadPhoto(hero, CONFIG.fotoPortada, 'Sofía y Diego', () => {
+  loadPhoto(hero, CONFIG.fotoPortada, 'Sofia y Diego', () => {
     hero.innerHTML = '<div class="photo-slot"><span>Su foto</span></div>';
   });
 

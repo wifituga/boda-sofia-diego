@@ -3,15 +3,15 @@
    Mientras una foto no exista, se muestra un espacio "Foto pendiente". */
 const MOMENTOS = {
   ninos: {
-    sofia: "img/fotos/sofia-1.webp",
-    diego: "img/fotos/diego-1.webp"
+    sofia: "img/fotos/sofia-1.webp?v=2",
+    diego: "img/fotos/diego-1.webp?v=2"
   },
   fotos: [
-    { src: "img/fotos/momento-1.webp?v=2", alt: "Sofía y Diego frente a frente en la orilla", pos: "50% 45%" },
-    { src: "img/fotos/anillo.webp?v=2", alt: "La mano de Sofía con su anillo de compromiso", pos: "62% 40%" },
-    { src: "img/fotos/momento-2.webp?v=2", alt: "Sofía y Diego entre las olas", pos: "50% 62%" },
-    { src: "img/fotos/ramo.webp?v=2", alt: "Sofía y Diego de blanco con un ramo de flores", pos: "50% 38%" },
-    { src: "img/fotos/momento-3.webp?v=2", alt: "Sofía y Diego abrazados frente al acantilado", pos: "50% 28%" }
+    { src: "img/fotos/momento-1.webp?v=2", alt: "Sofia y Diego frente a frente en la orilla", pos: "50% 45%" },
+    { src: "img/fotos/anillo.webp?v=2", alt: "La mano de Sofia con su anillo de compromiso", pos: "62% 40%" },
+    { src: "img/fotos/momento-2.webp?v=2", alt: "Sofia y Diego entre las olas", pos: "50% 62%" },
+    { src: "img/fotos/ramo.webp?v=2", alt: "Sofia y Diego de blanco con un ramo de flores", pos: "50% 38%" },
+    { src: "img/fotos/momento-3.webp?v=2", alt: "Sofia y Diego abrazados frente al acantilado", pos: "50% 28%" }
   ]
 };
 
@@ -38,7 +38,7 @@ const MOMENTOS = {
   // Fotos de niños en la primera tarjeta
   document.querySelectorAll('[data-kid]').forEach(fig => {
     const who = fig.dataset.kid;
-    fig.prepend(photo(MOMENTOS.ninos[who], who === 'sofia' ? 'Sofía de niña' : 'Diego de niño'));
+    fig.prepend(photo(MOMENTOS.ninos[who], who === 'sofia' ? 'Sofia de niña' : 'Diego de niño'));
   });
 
   // Resto de fotos

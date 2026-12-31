@@ -1,7 +1,7 @@
 /* ===== Configuración de la invitación (editar aquí) ===== */
 const CONFIG = {
-  novios: "Sofía & Diego",
-  fecha: new Date("2027-06-11T20:00:00-05:00"),
+  novios: "Sofia & Diego",
+  fecha: new Date("2027-06-11T13:40:00-05:00"),
   lugar: "Fundo Pozo Santo, Av. Víctor Malásquez 12.3, Pachacámac, Lima",
 
   /* URL de la app web de Google Apps Script (ver google-apps-script/LEEME.md).
@@ -32,5 +32,5 @@ const CONFIG = {
 
   /* Datos para transferencia (página de regalos). null = no se muestran. */
   transferencia: null
-  // transferencia: { banco: "BCP", titular: "Sofía y Diego", cuenta: "000-0000000-0-00", cci: "000-000-000000000000-00" }
+  // transferencia: { banco: "BCP", titular: "Sofia y Diego", cuenta: "000-0000000-0-00", cci: "000-000-000000000000-00" }
 };

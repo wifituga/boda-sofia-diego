@@ -21,7 +21,7 @@
 .route-stops { list-style: none; margin: 0; padding: 0; }
 .stop {
   display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: center;
-  min-height: clamp(150px, 26vw, 200px);
+  min-height: clamp(136px, 22vw, 168px);
 }
 .stop-time { justify-self: end; padding-right: 6px; color: var(--wine); font: 500 clamp(22px, 5.4vw, 30px)/1 var(--serif); white-space: nowrap; }
 .stop-dot {
@@ -225,16 +225,16 @@ body.locked .music-toggle { display: none; }
   content: ""; position: absolute; left: -20%; top: 50%; width: 140%; height: 1.5px;
   background: #8c2a24; transform: rotate(-52deg);
 }
-.bride-note {
-  max-width: 420px; margin: 30px auto 0; padding: 22px 20px 24px;
+.swatches-reserved .swatch-dark::after { background: #e9c9a8; }
+.reserved-note {
+  max-width: 420px; margin: 30px auto 0; padding: 24px 20px 28px;
   border: 1px solid #c7a77e; outline: 1px solid #e6d3b8; outline-offset: 4px; background: #fffcf6;
 }
-.bride-title { margin-top: 14px; color: var(--ink); font: 500 clamp(26px, 7vw, 32px)/1.1 var(--serif); }
-.bride-title em { color: var(--wine); }
-.avoid-note { display: flex; align-items: center; gap: 16px; max-width: 420px; margin: 22px auto 0; text-align: left; }
-.avoid-note .swatches { flex: none; }
-.avoid-note p { color: var(--muted); font: 500 18px/1.35 var(--serif); }
-.avoid-note strong { color: var(--wine); font-weight: 600; }
+.reserved-kicker { margin: 0 0 18px; }
+.reserved-color + .reserved-color { margin-top: 24px; padding-top: 24px; border-top: 1px solid #e6d3b8; }
+.reserved-title { margin-top: 14px; color: var(--ink); font: 500 clamp(26px, 7vw, 32px)/1.1 var(--serif); }
+.reserved-title em { color: var(--wine); }
+.free-note { margin-top: 24px; color: var(--muted); font: italic 500 20px/1.35 var(--serif); }
 
 /* ===== Regalos: aire alrededor del botón ===== */
 .gifts > .prose + .btn { margin-top: 30px; }

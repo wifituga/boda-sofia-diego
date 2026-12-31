@@ -6,7 +6,7 @@ La invitación es una sola página para todos los invitados. Quien confirma escr
 
 Hazlo con la cuenta de Google de los novios.
 
-1. Entra a [sheets.new](https://sheets.new) para crear una hoja nueva. Ponle de nombre, por ejemplo, «Boda Sofía y Diego».
+1. Entra a [sheets.new](https://sheets.new) para crear una hoja nueva. Ponle de nombre, por ejemplo, «Boda Sofia y Diego».
 2. En la hoja, abre **Extensiones → Apps Script**.
 3. Borra lo que aparece en el editor, pega todo el contenido de `Codigo.gs` y guarda con el ícono del disquete.
 4. Vuelve a la hoja y recárgala. Aparece un menú nuevo llamado **Invitación**.

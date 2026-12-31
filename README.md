@@ -1,4 +1,4 @@
-# Invitación web · Sofía & Diego
+# Invitación web · Sofia & Diego
 
 Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Adaptada a móvil y escritorio.
 
@@ -8,7 +8,7 @@ Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Ada
 - Calendario, cuenta regresiva y enlace para agendar en Google Calendar; en iPhone también aparece «Guardar en el calendario del iPhone» (`boda.ics`)
 - Itinerario con una rosa que recorre la línea al bajar y un ícono que se dibuja en cada momento
 - Lugar (Fundo Pozo Santo, Pachacámac) con foto del campo y botón a Google Maps
-- Guía de vestimenta: colores para invitados (terracota, verde salvia, azul marino); el granate es del cortejo y el blanco de la novia
+- Guía de vestimenta: color libre, con un recuadro que reserva el blanco y el marfil para la novia y el granate para las damas de honor
 - Confirmación de asistencia: una sola invitación para todos; quien confirma agrega una casilla por cada persona que viene con él (nombre, DNI y si asiste). Se guarda en Google Sheets.
 - Regalos en una página aparte (`regalos.html`)
 - «Nuestros momentos»: carrusel de fotos con la tarjeta «Estos niños se casaron»
@@ -22,7 +22,7 @@ Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Ada
 - **Canción**: copiar el MP3 a `musica/` y escribir `cancion: { src: "musica/archivo.mp3" }` en `config.js`.
 - **Fotos de portada y del lugar**: guardarlas como `img/fotos/portada.jpg` e `img/fotos/fundo.jpg`, o cambiar las rutas en `config.js`.
 - **Foto en «Y ahora, para siempre»** (opcional): `FOTOS` en `invitacion.js`.
-- **Nuestros momentos**: `MOMENTOS` en `momentos.js`. En `ninos` van las fotos de Sofía y Diego de niños; en `fotos`, el resto del carrusel. Mientras un archivo no exista, se muestra «Foto pendiente».
+- **Nuestros momentos**: `MOMENTOS` en `momentos.js`. En `ninos` van las fotos de Sofia y Diego de niños; en `fotos`, el resto del carrusel. Mientras un archivo no exista, se muestra «Foto pendiente».
 - **Regalos**: textos e ideas en `regalos.html`; datos bancarios en `config.js` (`transferencia`).
 - **Itinerario**: horarios en `index.html` (`.route-stops`); la rosa está en `img/rosa-itinerario.webp` y su movimiento en `experiencia.js`.
 - **Fecha u hora**: además de `config.js` e `index.html`, cambiar `boda.ics` y volver a capturar `img/compartir.jpg`.

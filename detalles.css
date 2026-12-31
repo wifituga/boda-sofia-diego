@@ -32,7 +32,7 @@ body { background: var(--grano) 0 0 / 160px, var(--ivory); }
 
 /* ---- Portada ---- */
 .hero h1 { letter-spacing: -.035em; }
-.hero h1 i { font-style: normal; letter-spacing: .03em; }
+.hero h1 i { font-style: normal; letter-spacing: -.005em; }
 .hero h1 em { letter-spacing: 0; }
 h2 { letter-spacing: -.035em; }
 /* En celulares angostos, aire entre las flores y el texto aunque se mezan */
@@ -178,8 +178,8 @@ h2 { letter-spacing: -.035em; }
   .dress-palette.fx { opacity: 1; transform: none; }
   .dress-palette.fx > * { opacity: 0; transform: translate3d(0, 18px, 0); }
   .dress-palette.fx-in > * { opacity: 1; transform: none; transition: opacity .9s var(--llegar), transform 1.1s var(--llegar); }
-  .dress-palette.fx-in > :nth-child(3) { transition-delay: .18s; }
-  .dress-palette.fx-in > .swatches li span { transform-origin: 50% 0; animation: colgar 1.5s var(--llegar) both; animation-delay: calc(.12s * var(--n, 1)); }
+  .dress-palette.fx-in > :nth-child(2) { transition-delay: .18s; }
+  .dress-palette.fx-in .swatches li span { transform-origin: 50% 0; animation: colgar 1.5s var(--llegar) both; animation-delay: calc(.12s * var(--n, 1)); }
   .swatches li:nth-child(2) { --n: 2; } .swatches li:nth-child(3) { --n: 3; }
   .look-dialog[open] { animation: abrir-foto .45s var(--llegar); }
   .look-dialog[open]::backdrop { animation: aparecer .3s ease; }

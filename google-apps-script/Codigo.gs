@@ -1,5 +1,5 @@
 /**
- * Invitación de Sofía & Diego — confirmaciones y canciones en Google Sheets.
+ * Invitación de Sofia & Diego — confirmaciones y canciones en Google Sheets.
  * Instalación: ver LEEME.md en esta misma carpeta.
  */
 
