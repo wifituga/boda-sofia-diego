@@ -20,7 +20,7 @@ Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Ada
 - **Datos generales**: `config.js` (fecha, lugar, URL de la hoja de Google, canción, fotos de portada y del lugar, datos para transferencia). Los textos de fecha y horarios están en `index.html`.
 - **Confirmaciones y canciones**: ver `google-apps-script/LEEME.md` (ahí están también los links para 1, 2, 3, 4 y 5 personas). Mientras `hojaUrl` esté vacío, el formulario funciona en modo demostración y no guarda nada.
 - **Canción**: copiar el MP3 a `musica/` y escribir `cancion: { src: "musica/archivo.mp3" }` en `config.js`.
-- **Fotos de portada y del lugar**: guardarlas como `img/fotos/portada.jpg` e `img/fotos/fundo.jpg`, o cambiar las rutas en `config.js`.
+- **Fotos de portada y del lugar**: están en `img/fotos/portada-clara.webp` e `img/fotos/fundo.webp`; las rutas se cambian en `config.js`.
 - **Foto en «Y ahora, para siempre»** (opcional): `FOTOS` en `invitacion.js`.
 - **Nuestros momentos**: `MOMENTOS` en `momentos.js`. En `ninos` van las fotos de Sofia y Diego de niños; en `fotos`, el resto del carrusel. Mientras un archivo no exista, se muestra «Foto pendiente».
 - **Regalos**: textos e ideas en `regalos.html`; datos bancarios en `config.js` (`transferencia`).
@@ -38,7 +38,7 @@ Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Ada
 - Las letras están en `fonts/` (licencia OFL), sin depender de Google Fonts.
 - Al cambiar un `.css` o `.js`, subir su número `?v=` en `index.html` para que los celulares no usen la versión guardada.
 
-> Fecha, horarios y dirección tomados de la invitación anterior de Canva (11 de junio de 2027). Faltan la cuenta bancaria y la foto del fundo.
+> Horarios confirmados por la novia el 31 de diciembre de 2026. Falta la cuenta bancaria.
 
 ## Publicar con GitHub Pages
 Settings → Pages → *Deploy from a branch* → rama `main`, carpeta `/ (root)`.

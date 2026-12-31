@@ -28,7 +28,7 @@ const CONFIG = {
   fotoPortada: "img/fotos/portada-clara.webp?v=2",
 
   /* Foto del Fundo Pozo Santo. Si el archivo no existe, se muestra un espacio pendiente. */
-  fotoLugar: "img/fotos/fundo.jpg",
+  fotoLugar: "img/fotos/fundo.webp",
 
   /* Datos para transferencia (página de regalos). null = no se muestran. */
   transferencia: null
