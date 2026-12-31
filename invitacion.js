@@ -88,7 +88,7 @@ if (FOTOS.length) {
 
 /* ===== Agendar (Google Calendar) ===== */
 calBtn.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Boda de '+CONFIG.novios)
- +'&dates=20270611T184000Z/20270612T050000Z&details='+encodeURIComponent('¡Te esperamos para celebrar juntos!')+'&location='+encodeURIComponent(CONFIG.lugar);
+ +'&dates=20270611T183000Z/20270612T050000Z&details='+encodeURIComponent('¡Te esperamos para celebrar juntos!')+'&location='+encodeURIComponent(CONFIG.lugar);
 
 /* El código de la invitación (?i=...) viaja a la página de regalos y vuelve. */
 for (const link of document.querySelectorAll('a[href="regalos.html"]')) link.href = 'regalos.html' + location.search;

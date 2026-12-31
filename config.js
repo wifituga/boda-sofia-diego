@@ -1,7 +1,7 @@
 /* ===== Configuración de la invitación (editar aquí) ===== */
 const CONFIG = {
   novios: "Sofia & Diego",
-  fecha: new Date("2027-06-11T13:40:00-05:00"),
+  fecha: new Date("2027-06-11T13:30:00-05:00"),
   lugar: "Fundo Pozo Santo, Av. Víctor Malásquez 12.3, Pachacámac, Lima",
 
   /* URL de la app web de Google Apps Script (ver google-apps-script/LEEME.md).
