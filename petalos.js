@@ -19,6 +19,7 @@ window.soltarPetalos = (() => {
   }
 
   function loop(now) {
+    if (now - last < 14) { frame = requestAnimationFrame(loop); return; }   // en pantallas de 120 Hz basta con la mitad
     // En un celular lento cada cuadro avanza varios pasos: los pétalos caen a la misma velocidad en todos.
     const real = Math.min(Math.max(0, (now - last) / 1000), .5);
     const steps = Math.max(1, Math.ceil(real / .034)), dt = real / steps;

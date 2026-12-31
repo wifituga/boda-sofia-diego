@@ -1,5 +1,5 @@
 /* ===== Apertura de la carta =====
-   Capas, de atrás hacia delante: mesa y fondo del sobre (5) · tarjeta real de la portada (6→8) · tapas y lacre (7) · pétalos (9).
+   Capas, de atrás hacia delante: mesa, noche, luz, ramo y fondo del sobre (5) · tarjeta real de la portada (6→8) · tapas y lacre (7) · pétalos (9).
    El movimiento está en apertura.js. */
 
 .intro { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
@@ -29,6 +29,24 @@ body.locked .letter-sheet, body.locked .mail, body.locked .door { will-change: t
   background: url("img/sombra-hojas.webp") center / 100% 100% no-repeat;
   transform-origin: 100% 0;
 }
+
+/* ---- La noche: al tocar, la sala se oscurece para que la luz y la carta destaquen ---- */
+.intro-noche {
+  position: absolute; inset: 0; opacity: 0;
+  background: url("img/grano-papel.webp") 0 0 / 160px, radial-gradient(ellipse 95% 70% at 50% 47%, #7a1a22 0%, #470c14 44%, #1d0508 100%);
+}
+/* Las imágenes de luz son pequeñas y se agrandan: son difusas y así ocupan poca memoria */
+.intro-luz { position: absolute; left: 50%; top: 47%; width: 0; height: 0; }
+.resplandor, .rayos, .amanecer { position: absolute; left: -180px; top: -180px; width: 360px; height: 360px; opacity: 0; background: center / 100% 100% no-repeat; }
+.resplandor { background-image: url("img/resplandor.webp"); }
+.rayos { background-image: url("img/rayos.webp"); }
+.amanecer { background-image: radial-gradient(closest-side, #fdf8ee 0, #fbf4e6 58%, #fbeed2cc 74%, #f7d9a266 87%, transparent); }
+.oro { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---- El ramo que florece alrededor del sobre (las flores las coloca apertura.js) ---- */
+.intro-ramo { position: absolute; left: 50%; top: 47%; width: 0; height: 0; }
+.ramo-flor { position: absolute; left: 0; top: 0; height: auto; max-width: none; opacity: 0; }
+.cerca { position: fixed; z-index: 9; width: 54vmin; pointer-events: none; opacity: 0; }
 
 /* ---- El sobre ---- */
 .mail {
@@ -65,9 +83,10 @@ body.locked .letter-sheet, body.locked .mail, body.locked .door { will-change: t
 .door-right .door-face::after { background: linear-gradient(90deg, #e9b9a83d 0, #e9b9a83d 1px, transparent 1.5px); }
 .door-lining {
   opacity: 0;
-  background: url("img/grano-papel.webp") 0 0 / 160px, linear-gradient(110deg, #f8efdf, #efe1c8);
+  background: #f3e6cc url("img/forro.webp") left bottom / var(--tapa, 84vw 106vw) no-repeat;
   box-shadow: inset 0 0 0 1px #d7bd94;
 }
+.door-right .door-lining { background-position: right top; }
 .door-shade { opacity: 0; background: #22060d; }
 .door-lining .door-shade { background: #7a5236; }
 
@@ -75,6 +94,22 @@ body.locked .letter-sheet, body.locked .mail, body.locked .door { will-change: t
 .mail-cast { position: absolute; top: 2%; bottom: 2%; width: 50%; opacity: 0; }
 .mail-cast-left { left: 0; transform-origin: 0 50%; background: linear-gradient(90deg, #3a1a14, #3a1a1499 55%, transparent); }
 .mail-cast-right { right: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #3a1a14, #3a1a1499 55%, transparent); }
+
+/* Luz que asoma por la unión de las tapas antes de abrirse, y ondas doradas del lacre */
+.mail-rendija {
+  position: absolute; left: 50%; top: -5%; width: 46px; height: 110%; margin-left: -23px; opacity: 0; pointer-events: none;
+  background:
+    radial-gradient(closest-side, #fffdf0 0, #fff1c4 5%, transparent 9%),
+    radial-gradient(closest-side, #ffd98ccc 0, #f2b45a66 34%, transparent 100%);
+  /* se interrumpe en el lacre: la luz sale por detrás de él */
+  --r: min(calc(var(--sobre-w, 84vw) * .118), 54px);
+  -webkit-mask: linear-gradient(#000 calc(50% - var(--r) - 5px), transparent calc(50% - var(--r)), transparent calc(50% + var(--r)), #000 calc(50% + var(--r) + 5px));
+  mask: linear-gradient(#000 calc(50% - var(--r) - 5px), transparent calc(50% - var(--r)), transparent calc(50% + var(--r)), #000 calc(50% + var(--r) + 5px));
+}
+.mail-onda {
+  position: absolute; left: 50%; top: 50%; width: calc(var(--sobre-w, 84vw) * .255); max-width: 118px; aspect-ratio: 1; opacity: 0; pointer-events: none;
+  border-radius: 50%; background: radial-gradient(closest-side, transparent 78%, #ffe2a3 90%, #ffcf7a66 95%, transparent);
+}
 
 /* ---- El lacre, pegado a la tapa izquierda ---- */
 .mail-seal {

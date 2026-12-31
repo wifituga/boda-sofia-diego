@@ -3,7 +3,7 @@
 Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Adaptada a móvil y escritorio.
 
 ## Secciones
-- Tarjeta de dos tapas en relieve con lacre, sobre una mesa con sombra de hojas. Tocar la pantalla o activar el lacre con el teclado abre la carta: las tapas giran, salen pétalos y la carta se acerca y encaja en la portada. Otro toque adelanta la apertura. Con movimiento reducido, solo se desvanece.
+- Tarjeta de dos tapas en relieve con lacre, sobre una mesa con sombra de hojas. Tocar la pantalla o activar el lacre con el teclado abre la carta: cae la noche, el lacre suelta chispas de oro, las tapas giran y muestran el forro dorado, salen rayos de luz, florece un ramo alrededor y la carta avanza hasta encajar en la portada (unos 6 segundos). Otro toque adelanta la apertura. Con movimiento reducido, solo se desvanece.
 - Portada con «Nos casamos», una foto pequeña opcional y los nombres
 - Calendario, cuenta regresiva y enlace para agendar en Google Calendar; en iPhone también aparece «Guardar en el calendario del iPhone» (`boda.ics`)
 - Itinerario con una rosa que recorre la línea al bajar y un ícono que se dibuja en cada momento
@@ -28,9 +28,11 @@ Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Ada
 
 ## Cómo está hecho el movimiento
 - `apertura.js` y `apertura.css`: el sobre. Son dos capas (fondo y tapas) y entre ellas queda la tarjeta real de la portada, no una copia; por eso encaja exacta.
-- `petalos.js`: los pétalos de la apertura y de la confirmación.
+- `RAMO`, en `apertura.js`: la lista de flores que florecen alrededor del sobre (ángulo, tamaño y distancia).
+- `petalos.js`: los pétalos de la apertura y de la confirmación. `oro.js`: el polvo de oro de la apertura.
 - `detalles.js` y `detalles.css`: grano de papel, bordes rasgados, apariciones al bajar, calendario, íconos y botones.
 - `tools/detalles.py` genera las texturas (`cubierta-hd`, `sombra-hojas`, `grano-papel`, `petalos`, `borde-papel`) a partir de las imágenes del sitio.
+- `tools/apertura.py` genera el forro dorado, los rayos, el resplandor y la flor desenfocada (`forro`, `rayos`, `resplandor`, `cerca`).
 - `tools/compartir.html` es la plantilla de `img/compartir.jpg`, la vista previa del enlace en WhatsApp (captura a 1200 × 630).
 - Las letras están en `fonts/` (licencia OFL), sin depender de Google Fonts.
 - Al cambiar un `.css` o `.js`, subir su número `?v=` en `index.html` para que los celulares no usen la versión guardada.

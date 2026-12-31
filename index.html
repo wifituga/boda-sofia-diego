@@ -22,7 +22,7 @@
 <link rel="preload" as="font" href="fonts/cormorant.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/jost.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=5">
-<link rel="stylesheet" href="apertura.css?v=8">
+<link rel="stylesheet" href="apertura.css?v=9">
 <link rel="stylesheet" href="papeleria-cierre.css?v=2">
 <link rel="stylesheet" href="momentos.css?v=9">
 <link rel="stylesheet" href="experiencia.css?v=14">
@@ -32,6 +32,9 @@
 
 <div class="intro intro-back" id="envelopeBack" aria-hidden="true" hidden>
   <div class="intro-table"></div>
+  <div class="intro-noche"></div>
+  <div class="intro-luz"><span class="resplandor"></span><span class="rayos"></span><span class="amanecer"></span></div>
+  <div class="intro-ramo" id="ramo"></div>
   <div class="mail"><span class="mail-bed"></span></div>
 </div>
 <aside class="intro intro-front" id="envelope" aria-label="Apertura de la invitación" hidden>
@@ -48,6 +51,8 @@
         <span class="mail-seal"><img src="img/lacre-sd.webp" width="288" height="288" alt="" fetchpriority="high"></span>
       </div>
     </div>
+    <span class="mail-rendija" aria-hidden="true"></span>
+    <span class="mail-onda" aria-hidden="true"></span><span class="mail-onda" aria-hidden="true"></span>
     <button class="seal-button" id="seal" type="button" aria-label="Abrir la carta de Sofía y Diego"></button>
   </div>
   <span class="intro-shade" aria-hidden="true"></span>
@@ -82,8 +87,9 @@ if (!location.hash) {
       </div>
     </div>
   </section>
-  <script src="petalos.js?v=1"></script>
-  <script src="apertura.js?v=1"></script>
+  <script src="petalos.js?v=2"></script>
+  <script src="oro.js?v=1"></script>
+  <script src="apertura.js?v=2"></script>
 
   <section class="story wrap section-space" aria-labelledby="storyTitle">
     <div class="story-divider" aria-hidden="true">
