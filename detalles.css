@@ -32,7 +32,8 @@ body { background: var(--grano) 0 0 / 160px, var(--ivory); }
 
 /* ---- Portada ---- */
 .hero h1 { letter-spacing: -.035em; }
-.hero h1 i { font-style: normal; letter-spacing: -.005em; }
+/* «fi» unidas (ligadura de la letra): separadas, el gancho de la f sobre el punto de la i parecía una tilde. */
+.hero h1 i { font-style: normal; letter-spacing: 0; font-variant-ligatures: common-ligatures; margin-right: -.03em; }
 .hero h1 em { letter-spacing: 0; }
 h2 { letter-spacing: -.035em; }
 /* En celulares angostos, aire entre las flores y el texto aunque se mezan */
