@@ -10,7 +10,7 @@ const CONFIG = {
 
   /* Links por cantidad de personas. Cada código permite confirmar hasta ese número de personas
      (el invitado + sus acompañantes). El link sin código es para 1 persona.
-     Ejemplo: https://wifituga.github.io/boda-sofia-diego/?i=CODIGO
+     Ejemplo: https://bodasofiaydiego.com/?i=CODIGO
      Si cambias los códigos, cámbialos también en google-apps-script/Codigo.gs (PASES). */
   pases: {
     "8cff02": 1,

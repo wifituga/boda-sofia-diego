@@ -16,6 +16,7 @@ Invitación de boda en una sola página, con HTML, CSS y JavaScript nativos. Ada
 - Botón flotante con la canción de los novios
 
 ## Cómo editar
+- **Dirección**: https://bodasofiaydiego.com. El archivo `CNAME` la conecta con GitHub Pages: no borrarlo. El dominio está en Spaceship y vence el 31 de diciembre de 2027.
 - **Datos generales**: `config.js` (fecha, lugar, URL de la hoja de Google, canción, fotos de portada y del lugar, datos para transferencia). Los textos de fecha y horarios están en `index.html`.
 - **Confirmaciones y canciones**: ver `google-apps-script/LEEME.md` (ahí están también los links para 1, 2, 3, 4 y 5 personas). Mientras `hojaUrl` esté vacío, el formulario funciona en modo demostración y no guarda nada.
 - **Canción**: copiar el MP3 a `musica/` y escribir `cancion: { src: "musica/archivo.mp3" }` en `config.js`.
